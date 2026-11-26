@@ -40,3 +40,9 @@ cables:
     # estimated_length_m:
     # installed_length_m:
     notes:
+  CP-N1:
+    #Belden 3106A
+    type: RS-485
+
+
+

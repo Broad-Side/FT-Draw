@@ -1,0 +1,46 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="oZtNp4m5Y19tKmpAISLS">
+    <mxGraphModel dx="1080" dy="1221" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Fbn4GZpr2XicV0snXmHb-1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;rotation=-90;fillColor=default;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="170" width="36" x="354.55" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="Fbn4GZpr2XicV0snXmHb-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="36" width="30.6" x="287.19" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Fbn4GZpr2XicV0snXmHb-3" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#60A917;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="190.19" y="193" as="sourcePoint" />
+            <mxPoint x="310.19" y="193" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Fbn4GZpr2XicV0snXmHb-4" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#FF3333;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="190.19" y="203" as="sourcePoint" />
+            <mxPoint x="317.19" y="203" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Fbn4GZpr2XicV0snXmHb-5" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="190.19" y="213" as="sourcePoint" />
+            <mxPoint x="317.19" y="213" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Fbn4GZpr2XicV0snXmHb-6" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#B3B3B3;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="190.19" y="223" as="sourcePoint" />
+            <mxPoint x="310.19" y="223" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Fbn4GZpr2XicV0snXmHb-8" parent="1" style="shape=mxgraph.basic.arc;html=1;startAngle=0;endAngle=0.5;strokeWidth=2;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="36" width="30.6" x="287.19" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Fbn4GZpr2XicV0snXmHb-7" parent="1" style="verticalLabelPosition=middle;dashed=0;shadow=0;html=1;shape=mxgraph.cabinets.dimensionBottom;verticalAlign=bottom;align=center;" value="Max 50mm&amp;nbsp;" vertex="1">
+          <mxGeometry height="40" width="112.08" x="190" y="225" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,257 @@
+# Terminal layout transcribed from drawioTemplates/libraries/build_libraries.py.
+# IOM terminals are marked with names only (no numbers on the housing), so
+# terminal: holds the printed name (IN1, ICOM1, OUT1 NO ...). Point keys use the
+# Metasys IOM names (IN1, OUT1); point_type gives the IO type.
+
+schema_version: 1
+
+controller:
+  manufacturer: Johnson Controls
+  model: IOM3711
+  controller_type: io_module
+
+drawing:
+  shape: JCI_IOM3711   # drawioTemplates/libraries/<shape>.drawio
+  point_template: generic_controller_point_2_connection
+  point_spacing_px: 64
+  group_spacing_px: 16
+
+points:
+  15V_SUPPLY_1:
+    point_type: SUPPLY
+    display_name: "+15V"
+    interfaces:
+      supply:
+        role: supply_positive
+        terminal: "+15V"
+
+  IN1:
+    point_type: UI
+    display_name: IN1
+    interfaces:
+      signal:
+        role: input
+        terminal: IN1
+      common:
+        role: signal_common
+        terminal: ICOM1
+        display_name: ICOM1
+
+  IN2:
+    point_type: UI
+    display_name: IN2
+    interfaces:
+      signal:
+        role: input
+        terminal: IN2
+      common:
+        role: signal_common
+        terminal: ICOM2
+        display_name: ICOM2
+
+  15V_SUPPLY_2:
+    point_type: SUPPLY
+    display_name: "+15V"
+    interfaces:
+      supply:
+        role: supply_positive
+        terminal: "+15V"
+
+  IN3:
+    point_type: UI
+    display_name: IN3
+    interfaces:
+      signal:
+        role: input
+        terminal: IN3
+      common:
+        role: signal_common
+        terminal: ICOM3
+        display_name: ICOM3
+
+  IN4:
+    point_type: UI
+    display_name: IN4
+    interfaces:
+      signal:
+        role: input
+        terminal: IN4
+      common:
+        role: signal_common
+        terminal: ICOM4
+        display_name: ICOM4
+
+  OUT1:
+    point_type: BO
+    display_name: OUT1
+    drawing_layout: generic_controller_point_3_connection
+    interfaces:
+      normally_open:
+        role: switched_output_no
+        terminal: OUT1 NO
+        display_name: NO
+      common:
+        role: output_common
+        terminal: OCOM1
+        display_name: OCOM1
+      normally_closed:
+        role: switched_output_nc
+        terminal: OUT1 NC
+        display_name: NC
+
+  OUT2:
+    point_type: BO
+    display_name: OUT2
+    drawing_layout: generic_controller_point_3_connection
+    interfaces:
+      normally_open:
+        role: switched_output_no
+        terminal: OUT2 NO
+        display_name: NO
+      common:
+        role: output_common
+        terminal: OCOM2
+        display_name: OCOM2
+      normally_closed:
+        role: switched_output_nc
+        terminal: OUT2 NC
+        display_name: NC
+
+  OUT3:
+    point_type: BO
+    display_name: OUT3
+    drawing_layout: generic_controller_point_3_connection
+    interfaces:
+      normally_open:
+        role: switched_output_no
+        terminal: OUT3 NO
+        display_name: NO
+      common:
+        role: output_common
+        terminal: OCOM3
+        display_name: OCOM3
+      normally_closed:
+        role: switched_output_nc
+        terminal: OUT3 NC
+        display_name: NC
+
+  OUT4:
+    point_type: BO
+    display_name: OUT4
+    drawing_layout: generic_controller_point_3_connection
+    interfaces:
+      normally_open:
+        role: switched_output_no
+        terminal: OUT4 NO
+        display_name: NO
+      common:
+        role: output_common
+        terminal: OCOM4
+        display_name: OCOM4
+      normally_closed:
+        role: switched_output_nc
+        terminal: OUT4 NC
+        display_name: NC
+
+  OUT5:
+    point_type: UO
+    display_name: OUT5
+    interfaces:
+      output:
+        role: universal_output
+        terminal: OUT5
+      common:
+        role: output_common
+        terminal: OCOM5
+        display_name: OCOM5
+
+  OUT6:
+    point_type: UO
+    display_name: OUT6
+    interfaces:
+      output:
+        role: universal_output
+        terminal: OUT6
+      common:
+        role: output_common
+        terminal: OCOM6
+        display_name: OCOM6
+
+  OUT7:
+    point_type: UO
+    display_name: OUT7
+    interfaces:
+      output:
+        role: universal_output
+        terminal: OUT7
+      common:
+        role: output_common
+        terminal: OCOM7
+        display_name: OCOM7
+
+  OUT8:
+    point_type: UO
+    display_name: OUT8
+    interfaces:
+      output:
+        role: universal_output
+        terminal: OUT8
+      common:
+        role: output_common
+        terminal: OCOM8
+        display_name: OCOM8
+
+power:
+  supply:
+    power_type: 24VAC
+    display_name: 24V~
+    interfaces:
+      common:
+        role: supply_common
+        terminal: COM
+      hot:
+        role: supply_hot
+        terminal: HOT
+
+networks:
+  sa_fc_bus:
+    network_type: RS485
+    display_name: SA / FC Bus
+    drawing_layout: generic_network_4_connection
+    interfaces:
+      data_plus:
+        role: data_plus
+        terminal: "+"
+        shape_point: BUS+
+      data_minus:
+        role: data_minus
+        terminal: "-"
+        shape_point: BUS-
+      common:
+        role: network_common
+        terminal: COM
+        shape_point: BUS_COM
+      shield_power:
+        role: shield_or_network_power
+        terminal: SHLD/PWR
+        shape_point: BUS_SHLD_PWR
+
+capabilities:
+  UI:
+    accepted_signal_types:
+      - thermistor_10k
+      - thermistor_1k
+      - rtd
+      - dry_contact
+      - voltage_0_10v
+      - current_4_20ma
+
+  UO:
+    available_output_types:
+      - voltage_0_10v
+      - current_4_20ma
+      - binary_24vdc
+
+  BO:
+    available_output_types:
+      - relay_spdt

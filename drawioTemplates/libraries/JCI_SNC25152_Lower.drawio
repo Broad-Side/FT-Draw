@@ -1,0 +1,751 @@
+<mxfile host="Electron">
+  <diagram name="JCI SNC25152 Supervisory Network Controller (lower tier)" id="JCI_SNC25152_Lower">
+    <mxGraphModel dx="4719" dy="2700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grp" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="452" width="1060" x="-570" y="-330" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" connectable="0" parent="grp" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;strokeColor=#666666;strokeWidth=2;fillColor=#E6E6E6;" value="" vertex="1">
+          <mxGeometry height="452" width="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F0;strokeColor=#666666;fontColor=#333333;align=left;spacingLeft=16;fontSize=11;" value="&lt;b&gt;&lt;font style=&quot;font-size:20px&quot;&gt;Metasys&lt;/font&gt;&lt;/b&gt;&lt;br&gt;SNC25152  ·  Supervisory Network Controller" vertex="1">
+          <mxGeometry height="60" width="1059" x="0.5" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" connectable="0" parent="grp" style="text;html=1;align=right;verticalAlign=middle;fontColor=#333333;fontSize=10;strokeColor=none;fillColor=none;" value="&lt;b&gt;14 UI · 11 BI · 4 CO · 4 AO · 7 BO&lt;br&gt;LOWER TIER&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="320" x="730" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="BINARY" vertex="1">
+          <mxGeometry height="16" width="352" x="12" y="86" as="geometry" />
+        </mxCell>
+        <object label="01" object_type="point" point="BO-1" function="" tooltip="BO-1 (terminal 01)" terminal="01" id="t5">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="20" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t6" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-1" vertex="1">
+          <mxGeometry height="70" width="24" x="20" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="20" y="102" as="geometry" />
+        </mxCell>
+        <object label="02" object_type="point" point="BO-C1" function="" tooltip="BO-C1 (terminal 02)" terminal="02" id="t8">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="44" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t9" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-C1" vertex="1">
+          <mxGeometry height="70" width="24" x="44" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t10" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="44" y="102" as="geometry" />
+        </mxCell>
+        <object label="03" object_type="point" point="BO-2" function="" tooltip="BO-2 (terminal 03)" terminal="03" id="t11">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="68" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t12" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-2" vertex="1">
+          <mxGeometry height="70" width="24" x="68" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t13" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="68" y="102" as="geometry" />
+        </mxCell>
+        <object label="04" object_type="point" point="BO-C2" function="" tooltip="BO-C2 (terminal 04)" terminal="04" id="t14">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="92" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t15" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-C2" vertex="1">
+          <mxGeometry height="70" width="24" x="92" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t16" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="92" y="102" as="geometry" />
+        </mxCell>
+        <object label="05" object_type="point" point="BO-3" function="" tooltip="BO-3 (terminal 05)" terminal="05" id="t17">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="116" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t18" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-3" vertex="1">
+          <mxGeometry height="70" width="24" x="116" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t19" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="116" y="102" as="geometry" />
+        </mxCell>
+        <object label="06" object_type="point" point="BO-C3" function="" tooltip="BO-C3 (terminal 06)" terminal="06" id="t20">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="140" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t21" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-C3" vertex="1">
+          <mxGeometry height="70" width="24" x="140" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t22" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="140" y="102" as="geometry" />
+        </mxCell>
+        <object label="07" object_type="point" point="BO-4" function="" tooltip="BO-4 (terminal 07)" terminal="07" id="t23">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="164" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t24" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-4" vertex="1">
+          <mxGeometry height="70" width="24" x="164" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t25" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="164" y="102" as="geometry" />
+        </mxCell>
+        <object label="08" object_type="point" point="BO-C4" function="" tooltip="BO-C4 (terminal 08)" terminal="08" id="t26">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="188" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t27" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-C4" vertex="1">
+          <mxGeometry height="70" width="24" x="188" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t28" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="188" y="102" as="geometry" />
+        </mxCell>
+        <object label="09" object_type="point" point="BO-5" function="" tooltip="BO-5 (terminal 09)" terminal="09" id="t29">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="212" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t30" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-5" vertex="1">
+          <mxGeometry height="70" width="24" x="212" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t31" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="212" y="102" as="geometry" />
+        </mxCell>
+        <object label="10" object_type="point" point="BO-C5" function="" tooltip="BO-C5 (terminal 10)" terminal="10" id="t32">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="236" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t33" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-C5" vertex="1">
+          <mxGeometry height="70" width="24" x="236" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t34" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="236" y="102" as="geometry" />
+        </mxCell>
+        <object label="11" object_type="point" point="BO-6" function="" tooltip="BO-6 (terminal 11)" terminal="11" id="t35">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="260" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t36" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-6" vertex="1">
+          <mxGeometry height="70" width="24" x="260" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t37" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="260" y="102" as="geometry" />
+        </mxCell>
+        <object label="12" object_type="point" point="BO-C6" function="" tooltip="BO-C6 (terminal 12)" terminal="12" id="t38">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="284" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t39" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-C6" vertex="1">
+          <mxGeometry height="70" width="24" x="284" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t40" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="284" y="102" as="geometry" />
+        </mxCell>
+        <object label="13" object_type="point" point="BO-7" function="" tooltip="BO-7 (terminal 13)" terminal="13" id="t41">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="308" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t42" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-7" vertex="1">
+          <mxGeometry height="70" width="24" x="308" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t43" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="308" y="102" as="geometry" />
+        </mxCell>
+        <object label="14" object_type="point" point="BO-C7" function="" tooltip="BO-C7 (terminal 14)" terminal="14" id="t44">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="332" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t45" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BO-C7" vertex="1">
+          <mxGeometry height="70" width="24" x="332" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t46" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="332" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="t47" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="CONFIGURABLE" vertex="1">
+          <mxGeometry height="16" width="160" x="364" y="86" as="geometry" />
+        </mxCell>
+        <object label="15" object_type="point" point="CO-1" function="" tooltip="CO-1 (terminal 15)" terminal="15" id="t48">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="372" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t49" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="CO-1" vertex="1">
+          <mxGeometry height="70" width="24" x="372" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t50" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="372" y="102" as="geometry" />
+        </mxCell>
+        <object label="16" object_type="point" point="CO-C1" function="" tooltip="CO-C1 (terminal 16)" terminal="16" id="t51">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="396" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t52" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="CO-C1" vertex="1">
+          <mxGeometry height="70" width="24" x="396" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t53" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="396" y="102" as="geometry" />
+        </mxCell>
+        <object label="17" object_type="point" point="CO-2" function="" tooltip="CO-2 (terminal 17)" terminal="17" id="t54">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="420" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t55" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="CO-2" vertex="1">
+          <mxGeometry height="70" width="24" x="420" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t56" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="420" y="102" as="geometry" />
+        </mxCell>
+        <object label="18" object_type="point" point="CO-C2" function="" tooltip="CO-C2 (terminal 18)" terminal="18" id="t57">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="444" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t58" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="CO-C2" vertex="1">
+          <mxGeometry height="70" width="24" x="444" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t59" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="444" y="102" as="geometry" />
+        </mxCell>
+        <object label="19" object_type="point" point="CO_COM_1_2" function="24VAC common" tooltip="CO_COM_1_2 (terminal 19): 24VAC common" terminal="19" id="t60">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="468" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t61" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="COM" vertex="1">
+          <mxGeometry height="70" width="24" x="468" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t62" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="24VAC common" vertex="1">
+          <mxGeometry height="90" width="24" x="468" y="102" as="geometry" />
+        </mxCell>
+        <object label="20" object_type="point" point="CO_24V_1_2" function="24VAC hot" tooltip="CO_24V_1_2 (terminal 20): 24VAC hot" terminal="20" id="t63">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="492" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t64" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="24V" vertex="1">
+          <mxGeometry height="70" width="24" x="492" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t65" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="24VAC hot" vertex="1">
+          <mxGeometry height="90" width="24" x="492" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="t66" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="CONFIGURABLE" vertex="1">
+          <mxGeometry height="16" width="160" x="524" y="86" as="geometry" />
+        </mxCell>
+        <object label="21" object_type="point" point="CO-3" function="" tooltip="CO-3 (terminal 21)" terminal="21" id="t67">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="532" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t68" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="CO-3" vertex="1">
+          <mxGeometry height="70" width="24" x="532" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t69" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="532" y="102" as="geometry" />
+        </mxCell>
+        <object label="22" object_type="point" point="CO-C3" function="" tooltip="CO-C3 (terminal 22)" terminal="22" id="t70">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="556" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t71" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="CO-C3" vertex="1">
+          <mxGeometry height="70" width="24" x="556" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t72" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="556" y="102" as="geometry" />
+        </mxCell>
+        <object label="23" object_type="point" point="CO-4" function="" tooltip="CO-4 (terminal 23)" terminal="23" id="t73">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="580" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t74" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="CO-4" vertex="1">
+          <mxGeometry height="70" width="24" x="580" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t75" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="580" y="102" as="geometry" />
+        </mxCell>
+        <object label="24" object_type="point" point="CO-C4" function="" tooltip="CO-C4 (terminal 24)" terminal="24" id="t76">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="604" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t77" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="CO-C4" vertex="1">
+          <mxGeometry height="70" width="24" x="604" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t78" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="604" y="102" as="geometry" />
+        </mxCell>
+        <object label="25" object_type="point" point="CO_COM_3_4" function="24VAC common" tooltip="CO_COM_3_4 (terminal 25): 24VAC common" terminal="25" id="t79">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="628" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t80" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="COM" vertex="1">
+          <mxGeometry height="70" width="24" x="628" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t81" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="24VAC common" vertex="1">
+          <mxGeometry height="90" width="24" x="628" y="102" as="geometry" />
+        </mxCell>
+        <object label="26" object_type="point" point="CO_24V_3_4" function="24VAC hot" tooltip="CO_24V_3_4 (terminal 26): 24VAC hot" terminal="26" id="t82">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="652" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t83" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="24V" vertex="1">
+          <mxGeometry height="70" width="24" x="652" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t84" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="24VAC hot" vertex="1">
+          <mxGeometry height="90" width="24" x="652" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="t85" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="ANALOG" vertex="1">
+          <mxGeometry height="16" width="160" x="684" y="86" as="geometry" />
+        </mxCell>
+        <object label="27" object_type="point" point="AO-1" function="" tooltip="AO-1 (terminal 27)" terminal="27" id="t86">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="692" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t87" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="AO-1" vertex="1">
+          <mxGeometry height="70" width="24" x="692" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t88" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="692" y="102" as="geometry" />
+        </mxCell>
+        <object label="28" object_type="point" point="AO-C1/C2" function="" tooltip="AO-C1/C2 (terminal 28)" terminal="28" id="t89">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="716" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t90" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="AO-C1/C2" vertex="1">
+          <mxGeometry height="70" width="24" x="716" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t91" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="716" y="102" as="geometry" />
+        </mxCell>
+        <object label="29" object_type="point" point="AO-2" function="" tooltip="AO-2 (terminal 29)" terminal="29" id="t92">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="740" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t93" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="AO-2" vertex="1">
+          <mxGeometry height="70" width="24" x="740" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t94" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="740" y="102" as="geometry" />
+        </mxCell>
+        <object label="30" object_type="point" point="AO-3" function="" tooltip="AO-3 (terminal 30)" terminal="30" id="t95">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="764" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t96" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="AO-3" vertex="1">
+          <mxGeometry height="70" width="24" x="764" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t97" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="764" y="102" as="geometry" />
+        </mxCell>
+        <object label="31" object_type="point" point="AO-C3/C4" function="" tooltip="AO-C3/C4 (terminal 31)" terminal="31" id="t98">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="788" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t99" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="AO-C3/C4" vertex="1">
+          <mxGeometry height="70" width="24" x="788" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t100" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="788" y="102" as="geometry" />
+        </mxCell>
+        <object label="32" object_type="point" point="AO-4" function="" tooltip="AO-4 (terminal 32)" terminal="32" id="t101">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="812" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t102" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="AO-4" vertex="1">
+          <mxGeometry height="70" width="24" x="812" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t103" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="812" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="t104" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="24V~" vertex="1">
+          <mxGeometry height="16" width="64" x="984" y="86" as="geometry" />
+        </mxCell>
+        <object label="01" object_type="point" point="24V_COM" function="24VAC common" tooltip="24V_COM (terminal 01): 24VAC common" terminal="01" id="t105">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="992" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t106" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="COM" vertex="1">
+          <mxGeometry height="70" width="24" x="992" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t107" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="24VAC common" vertex="1">
+          <mxGeometry height="90" width="24" x="992" y="102" as="geometry" />
+        </mxCell>
+        <object label="02" object_type="point" point="24V_HOT" function="24VAC hot" tooltip="24V_HOT (terminal 02): 24VAC hot" terminal="02" id="t108">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,0,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="1016" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t109" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="HOT" vertex="1">
+          <mxGeometry height="70" width="24" x="1016" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t110" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=right;" value="24VAC hot" vertex="1">
+          <mxGeometry height="90" width="24" x="1016" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="t111" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="ETHERNET" vertex="1">
+          <mxGeometry height="16" width="64" x="12" y="350" as="geometry" />
+        </mxCell>
+        <object label="ETH" object_type="point" point="ETH" function="Ethernet (BACnet/IP)" tooltip="ETH (terminal ETH): Ethernet (BACnet/IP)" terminal="ETH" id="t112">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="48" x="20" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t113" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="RJ45" vertex="1">
+          <mxGeometry height="70" width="48" x="20" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t114" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="Ethernet (BACnet/IP)" vertex="1">
+          <mxGeometry height="90" width="48" x="20" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="t115" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="UNIVERSAL (lower tier)" vertex="1">
+          <mxGeometry height="16" width="160" x="76" y="350" as="geometry" />
+        </mxCell>
+        <object label="22" object_type="point" point="UI-8" function="" tooltip="UI-8 (terminal 22)" terminal="22" id="t116">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="84" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t117" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-8" vertex="1">
+          <mxGeometry height="70" width="24" x="84" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t118" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="84" y="260" as="geometry" />
+        </mxCell>
+        <object label="23" object_type="point" point="UI-C8/C9" function="" tooltip="UI-C8/C9 (terminal 23)" terminal="23" id="t119">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="108" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t120" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-C8/C9" vertex="1">
+          <mxGeometry height="70" width="24" x="108" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t121" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="108" y="260" as="geometry" />
+        </mxCell>
+        <object label="24" object_type="point" point="UI-9" function="" tooltip="UI-9 (terminal 24)" terminal="24" id="t122">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="132" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t123" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-9" vertex="1">
+          <mxGeometry height="70" width="24" x="132" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t124" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="132" y="260" as="geometry" />
+        </mxCell>
+        <object label="25" object_type="point" point="UI-10" function="" tooltip="UI-10 (terminal 25)" terminal="25" id="t125">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="156" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t126" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-10" vertex="1">
+          <mxGeometry height="70" width="24" x="156" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t127" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="156" y="260" as="geometry" />
+        </mxCell>
+        <object label="26" object_type="point" point="UI-C10/C11" function="" tooltip="UI-C10/C11 (terminal 26)" terminal="26" id="t128">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="180" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t129" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-C10/C11" vertex="1">
+          <mxGeometry height="70" width="24" x="180" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t130" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="180" y="260" as="geometry" />
+        </mxCell>
+        <object label="27" object_type="point" point="UI-11" function="" tooltip="UI-11 (terminal 27)" terminal="27" id="t131">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="204" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t132" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-11" vertex="1">
+          <mxGeometry height="70" width="24" x="204" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t133" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="204" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="t134" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="UNIVERSAL (lower tier)" vertex="1">
+          <mxGeometry height="16" width="160" x="236" y="350" as="geometry" />
+        </mxCell>
+        <object label="28" object_type="point" point="UI-12" function="" tooltip="UI-12 (terminal 28)" terminal="28" id="t135">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="244" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t136" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-12" vertex="1">
+          <mxGeometry height="70" width="24" x="244" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t137" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="244" y="260" as="geometry" />
+        </mxCell>
+        <object label="29" object_type="point" point="UI-C12/C13" function="" tooltip="UI-C12/C13 (terminal 29)" terminal="29" id="t138">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="268" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t139" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-C12/C13" vertex="1">
+          <mxGeometry height="70" width="24" x="268" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t140" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="268" y="260" as="geometry" />
+        </mxCell>
+        <object label="30" object_type="point" point="UI-13" function="" tooltip="UI-13 (terminal 30)" terminal="30" id="t141">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="292" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t142" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-13" vertex="1">
+          <mxGeometry height="70" width="24" x="292" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t143" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="292" y="260" as="geometry" />
+        </mxCell>
+        <object label="31" object_type="point" point="UI-14" function="" tooltip="UI-14 (terminal 31)" terminal="31" id="t144">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="316" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t145" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-14" vertex="1">
+          <mxGeometry height="70" width="24" x="316" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t146" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="316" y="260" as="geometry" />
+        </mxCell>
+        <object label="32" object_type="point" point="UI-C14" function="" tooltip="UI-C14 (terminal 32)" terminal="32" id="t147">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="340" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t148" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="UI-C14" vertex="1">
+          <mxGeometry height="70" width="24" x="340" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t149" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="340" y="260" as="geometry" />
+        </mxCell>
+        <object label="33" object_type="point" point="+15V_2" function="" tooltip="+15V_2 (terminal 33)" terminal="33" id="t150">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="364" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t151" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="+15V" vertex="1">
+          <mxGeometry height="70" width="24" x="364" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t152" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="364" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="t153" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="BINARY (lower tier)" vertex="1">
+          <mxGeometry height="16" width="208" x="396" y="350" as="geometry" />
+        </mxCell>
+        <object label="34" object_type="point" point="BI-7" function="" tooltip="BI-7 (terminal 34)" terminal="34" id="t154">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="404" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t155" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BI-7" vertex="1">
+          <mxGeometry height="70" width="24" x="404" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t156" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="404" y="260" as="geometry" />
+        </mxCell>
+        <object label="35" object_type="point" point="BI-C7/C8" function="" tooltip="BI-C7/C8 (terminal 35)" terminal="35" id="t157">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="428" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t158" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BI-C7/C8" vertex="1">
+          <mxGeometry height="70" width="24" x="428" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t159" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="428" y="260" as="geometry" />
+        </mxCell>
+        <object label="36" object_type="point" point="BI-8" function="" tooltip="BI-8 (terminal 36)" terminal="36" id="t160">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="452" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t161" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BI-8" vertex="1">
+          <mxGeometry height="70" width="24" x="452" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t162" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="452" y="260" as="geometry" />
+        </mxCell>
+        <object label="37" object_type="point" point="BI-9" function="" tooltip="BI-9 (terminal 37)" terminal="37" id="t163">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="476" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t164" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BI-9" vertex="1">
+          <mxGeometry height="70" width="24" x="476" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t165" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="476" y="260" as="geometry" />
+        </mxCell>
+        <object label="38" object_type="point" point="BI-C9/C10" function="" tooltip="BI-C9/C10 (terminal 38)" terminal="38" id="t166">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="500" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t167" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BI-C9/C10" vertex="1">
+          <mxGeometry height="70" width="24" x="500" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t168" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="500" y="260" as="geometry" />
+        </mxCell>
+        <object label="39" object_type="point" point="BI-10" function="" tooltip="BI-10 (terminal 39)" terminal="39" id="t169">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="524" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t170" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BI-10" vertex="1">
+          <mxGeometry height="70" width="24" x="524" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t171" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="524" y="260" as="geometry" />
+        </mxCell>
+        <object label="40" object_type="point" point="BI-11" function="" tooltip="BI-11 (terminal 40)" terminal="40" id="t172">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="548" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t173" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BI-11" vertex="1">
+          <mxGeometry height="70" width="24" x="548" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t174" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="548" y="260" as="geometry" />
+        </mxCell>
+        <object label="41" object_type="point" point="BI-C11" function="" tooltip="BI-C11 (terminal 41)" terminal="41" id="t175">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="572" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t176" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="BI-C11" vertex="1">
+          <mxGeometry height="70" width="24" x="572" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t177" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="572" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="t178" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="FC BUS" vertex="1">
+          <mxGeometry height="16" width="112" x="628" y="350" as="geometry" />
+        </mxCell>
+        <object label="01" object_type="point" point="FC_SHD" function="" tooltip="FC_SHD (terminal 01)" terminal="01" id="t179">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="636" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t180" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="SHD" vertex="1">
+          <mxGeometry height="70" width="24" x="636" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t181" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="636" y="260" as="geometry" />
+        </mxCell>
+        <object label="02" object_type="point" point="FC_COM" function="" tooltip="FC_COM (terminal 02)" terminal="02" id="t182">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="660" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t183" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="COM" vertex="1">
+          <mxGeometry height="70" width="24" x="660" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t184" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="660" y="260" as="geometry" />
+        </mxCell>
+        <object label="03" object_type="point" point="FC-" function="" tooltip="FC- (terminal 03)" terminal="03" id="t185">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="684" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t186" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="-" vertex="1">
+          <mxGeometry height="70" width="24" x="684" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t187" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="684" y="260" as="geometry" />
+        </mxCell>
+        <object label="04" object_type="point" point="FC+" function="" tooltip="FC+ (terminal 04)" terminal="04" id="t188">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="708" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t189" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="+" vertex="1">
+          <mxGeometry height="70" width="24" x="708" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t190" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="708" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="t191" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="SA BUS" vertex="1">
+          <mxGeometry height="16" width="112" x="740" y="350" as="geometry" />
+        </mxCell>
+        <object label="01" object_type="point" point="SA_PWR" function="" tooltip="SA_PWR (terminal 01)" terminal="01" id="t192">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="748" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t193" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="PWR" vertex="1">
+          <mxGeometry height="70" width="24" x="748" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t194" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="748" y="260" as="geometry" />
+        </mxCell>
+        <object label="02" object_type="point" point="SA_COM" function="" tooltip="SA_COM (terminal 02)" terminal="02" id="t195">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="772" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t196" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="COM" vertex="1">
+          <mxGeometry height="70" width="24" x="772" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t197" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="772" y="260" as="geometry" />
+        </mxCell>
+        <object label="03" object_type="point" point="SA-" function="" tooltip="SA- (terminal 03)" terminal="03" id="t198">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="796" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t199" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="-" vertex="1">
+          <mxGeometry height="70" width="24" x="796" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t200" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="796" y="260" as="geometry" />
+        </mxCell>
+        <object label="04" object_type="point" point="SA+" function="" tooltip="SA+ (terminal 04)" terminal="04" id="t201">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="820" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="t202" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="+" vertex="1">
+          <mxGeometry height="70" width="24" x="820" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t203" connectable="0" parent="grp" style="text;html=1;horizontal=0;whiteSpace=wrap;fontSize=9;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=1;align=left;" value="" vertex="1">
+          <mxGeometry height="90" width="24" x="820" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="t204" connectable="0" parent="grp" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;strokeColor=#666666;strokeWidth=2;fillColor=none;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="452" width="1060" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

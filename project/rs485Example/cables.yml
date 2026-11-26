@@ -1,0 +1,42 @@
+# One entry per physical cable on this project, keyed by its tag.
+# type must be a key in the cable type library (cableTypes/*.yml).
+# Wires use a cable in points.yml with:  cable: {tag: CF-8-1, core: 1-white}
+#
+# Spec details (size, screen, part number...) belong to the cable type, not here.
+
+cables:
+  CF-8-1:
+    type: TP1-1.0-SCR
+    route_from: SNC01 panel
+    route_to: TT12-OAT
+    # estimated_length_m:
+    # installed_length_m:
+    # notes:
+  CF-8-2:
+    type: TP1-1.0-SCR
+    route_from: SNC01 panel
+    route_to: TT13-OAT
+    #estimated_length_m:
+    #installed_length_m:
+    notes:
+  CF-8-3:
+    type: TP1-1.0-SCR
+    route_from: SNC01 panel
+    route_to: TT14-OAT
+    # estimated_length_m:
+    # installed_length_m:
+    notes:
+  CF-8-4:
+    type: TP1-1.0-SCR
+    route_from: SNC01 panel
+    route_to: TT15-OAT
+    # estimated_length_m:
+    #installed_length_m:
+    notes:
+  CF-8-5:
+    type: TP2-1.0-SCR
+    route_from: SNC01 panel
+    route_to: TT13-OAT
+    # estimated_length_m:
+    # installed_length_m:
+    notes:

@@ -62,4 +62,15 @@ cable_types:
     pair_colours: [white, black]
     screen: true
 
-  # Optional fields for any type: voltage_rating, fire_rating, manufacturer, part_number
+  RS-485:
+    symbol: G
+    description: Belden-3106A
+    conductor_mm2: 1.0
+    sheath_colour: black
+    cores: 
+      [
+      {colour: blue, draw: "#00ADEF", stripe: white, stripe_draw: "#B3B3B3"},
+      {colour: orange, draw: "#FF6700", stripe: white, stripe_draw: "#B3B3B3"},
+      {colour: white, draw: "#B3B3B3", stripe: orange, stripe_draw: "#FF6700"}
+      ]
+    screen: true

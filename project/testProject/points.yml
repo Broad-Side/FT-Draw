@@ -4,7 +4,158 @@ controllers:
   SNC01:
     template: JCI_SNC25152
     point_template: GenericController.drawio
-    drawing_name: SNC01 - UI Connections
+    drawing_name: SNC01 - UI Connections   # page name (taken from the first controller)
+    rs485_mac_address: 6
+    # description: Main AHU controller     # not drawn yet
+  SNC02:
+    template: JCI_SNC25152
+    point_template: GenericController.drawio
+    drawing_name: SNC02 - UI Connections
+    rs485_mac_address: 7
+  XPM09090:
+    template: JCI_XPM09090
+    point_template: GenericController.drawio
+    drawing_name: XPM09090 - UI Connections
+    rs485_mac_address: 8
+# Devices that are not controllers (VSDs, meters...). Templates are in
+# deviceTemplates/. Put a device on an RS485 network by listing its tag in
+# that network's order:.
+devices:
+  SAF-01-VSD:
+    template: ABB_ACS580
+    description: Supply Air Fan VSD
+    rs485_mac_address: 9
+    max_master: 127      # shown as {max_master} on the drive's display
+    # land_earth: true   # land the cable screen on the device's shield terminal
+                         # (default: the network's land_earth). ACS580 has none.
+    # Any other plain value here is shown on the shape through a {placeholder}
+    # of the same name, e.g. location: Plant room -> {location}.
+  # SAF-02-VSD:
+  #   template: ABB_ACS580
+  #   description: Supply Air Fan VSD
+  #   rs485_mac_address: 10
+  #   max_master: 127      # shown as {max_master} on the drive's display
+  #   # land_earth: true   # land the cable screen on the device's shield terminal
+  #                        # (default: the network's land_earth). ACS580 has none.
+  # SAF-03-VSD:
+  #   template: ABB_ACS580
+  #   description: Supply Air Fan VSD
+  #   rs485_mac_address: 11
+  #   max_master: 127      # shown as {max_master} on the drive's display
+  #   # land_earth: true   # land the cable screen on the device's shield terminal
+  #                        # (default: the network's land_earth). ACS580 has none.
+  # SAF-04-VSD:
+  #   template: ABB_ACS580
+  #   description: Supply Air Fan VSD
+  #   rs485_mac_address: 12
+  #   max_master: 127      # shown as {max_master} on the drive's display
+  #   # land_earth: true   # land the cable screen on the device's shield terminal
+  #                        # (default: the network's land_earth). ACS580 has none.
+
+# Panel relays. Templates are in relayTemplates/ (SPDT, DPDT): they give the
+# pins (IEC numbers: coil A1/A2, pole 1 = 11 COM / 12 NC / 14 NO, pole 2 =
+# 21 / 22 / 24) and the library shape. Wire to a pin from a route with
+# from: or to: {relay: R1, pin: A1}. Pins are drawn in the RELAYS column of
+# terminal_blocks_order (default: the "other" column), and each relay is
+# drawn with its wires on the Relays page.
+relays:
+  R1:
+    type: DPDT
+    description: Phase fail relay
+    coil_circuit: 24VAC          # A1 wire colour; A2 defaults to 24VAC_COM
+    # coil_return_circuit: 24VAC_COM
+    # model: Finder 40.52        # optional, shown on the Relays page
+
+# Circuit breakers. Drawn on the Breakers page, grouped by voltage
+# (layout.breaker_groups), and on the terminal strip pages of the terminals
+# they feed, where a pin shows as a terminal box (CB2:2).
+# Pins are IEC numbered: pole 1 = 1 (line) / 2 (load), pole 2 = 3 / 4 ...
+breakers:
+  CB1:
+    voltage: 240VAC              # group on the Breakers page: 240VAC, 24VAC, 24VDC, 12VDC...
+    poles: 1                     # 1-4, default 1
+    rating: 10A
+    curve: C                     # optional
+    description: TX1 primary
+    # model: ABB S201-C10        # optional, shown in the breaker box
+    # circuit: 240VAC            # wire colour (a wire_circuits name);
+    #                            # default: the voltage, if there is a circuit of that name
+    connections:                 # pin: the wires on it - to a terminal, a pin (R1:A1,
+                                 # CB2:1) or any text, each with its wire number
+      1: [{to: DB-1 (A), label: A01}]        # line side (odd pins)
+      2: [{to: TX1 240V, label: A02}]        # load side (even pins)
+
+  CB2:
+    voltage: 24VAC
+    rating: 4A
+    curve: C
+    description: Controller 24VAC
+    connections:
+      1: [{to: TX1 24V, label: 24VAC-1}]
+      2: [{to: X5-001, label: 5-001}, {to: X5-002, label: 5-002}]
+
+  CB3:
+    voltage: 24VDC
+    rating: 2A
+    description: Field device 24VDC
+    connections:
+      1: {to: PSU1 +V, label: 24VDC-1}       # a single wire can skip the [ ]
+      2: [{to: X3-001, label: 3-001}]
+
+  CB4:
+    voltage: 12VDC
+    rating: 2A
+    description: Spare
+    # Point wiring can also land on a breaker pin:
+    #   to: {breaker: CB4, pin: 2}
+
+ethernet_switches:
+  Panel Switch:                 # page "Ethernet Layout - Switch_1"
+    display_name: Weidmüller
+    model: IE-SW-BL05-5TX
+    ports: 5
+    connections:            # port number: what plugs into it
+      1: SNC01
+      2: SNC02
+      #3: 
+    uplink: {port: 5, to: DF-01}
+    # drawing_name: Ethernet Layout - Panel Switch   # page name (this is the default)
+
+rs485_networks:
+  network_1:
+    # Network settings. Shown on library shapes that have {baud}, {data_bits},
+    # {parity} and {stop_bits} placeholders (e.g. the ABB_ACS580 display).
+    baud: 38400
+    data_bits: 8
+    parity: "N"      # N, E or O
+    stop_bits: 1
+    # Draw order, left to right.
+    # Controllers, devices and terminals entries. Terminals entries may only be first or last.
+    order: [terminals-1, SNC02, SNC01, SAF-01-VSD, XPM09090] #SAF-01-VSD, SAF-02-VSD, SAF-03-VSD,SAF-04-VSD]
+    cable: CP-N1   # cable in cables.yml; its type (RS-485) gives the core colours
+    # What each core of the cable type carries, in its cores: order.
+    # The screen is the earth core, so it is not listed.
+    cores: [+, -, common]
+    terminals:
+      # Landed cores (earth, common, plus, minus); a core left out is not landed.
+      # wiring: panel = panel wiring from the last controller, no cable (default)
+      #         cable = drawn as a cable like the rest of the run
+      terminals-1: {earth: X0-010, wiring: panel}  
+      # All the forms a terminals entry can take:
+      # terminals-1: [X0-010, -, -, -]                  # list: [earth, common, +, -], - = not landed
+      # terminals-1: {earth: X0-010, common: X0-011, plus: X0-012, minus: X0-013,
+      #               wiring: cable,                    # panel (default) or cable
+      #               labels: {earth: 0-010}}           # wire numbers instead of the defaults
+    # Other network options:
+    # bus: sa_bus             # network name in the controller templates (default sa_bus)
+    # cables: [N1-0007, N1-0706, N1-0609, N1-0908]   # tag for each gap in order:
+    #                         # default <prefix>-<MAC><MAC>, 00 for a terminals entry
+    # cable_prefix: N1        # default N + the number in the network name
+    # cable_type: RS-485      # instead of cable: - a cable type from cableTypes/
+    # colours: {earth: green, plus: {colour: blue, stripe: white}}   # override line colours
+    # land_earth: false       # true = land the screen on every controller's bus terminal
+    # drawing_name: RS485 Layout - network_1   # page name (this is the default)
+
 
 layout:
   controller_origin: {x: 40, y: 80}
@@ -20,6 +171,17 @@ layout:
 
   field_device_x: 1228
 
+  # Other page settings (defaults shown):
+  # row_height: 32                  # spacing between rows inside a point
+  # field_device_width: 150         # field terminal box plus device name
+  # field_device_jog_offset: 12     # how far from the device/controller a wire bends
+  # terminal_strip_area: {left: 16, right: 1386}   # strip pages are centred in this
+  # background: backgroundTemplates/Background.drawio
+  # breaker_groups: [240VAC, 24VAC, 24VDC, 12VDC]   # Breakers page group order
+  # rs485:
+  #   scale: 0.2594                 # size of library shapes on RS485 pages
+  #   note: drawioTemplates/notes/RS485_Note.drawio   # false = no note
+
   # Panel wire circuits and their wire colours. Wires take their circuit from
   # the terminal block they touch (circuit: below), else the controller
   # interface role (signal_common -> 0VDC), else SIGNAL. A route can override
@@ -34,6 +196,10 @@ layout:
     SIGNAL:    {colour: violet, draw: "#B4009E"}
     EARTH:     {colour: green, draw: "#60A917", stripe: yellow , stripe_draw: "#FFFF00"}
     VFC:       {colour: white, draw: "#808080"}
+
+  # 240VAC:  {colour: brown}               # e.g. for the breakers' 240VAC wiring
+  # role_circuits: {signal_common: 0VDC}   # controller interface role -> circuit
+  # default_circuit: SIGNAL                # circuit when nothing else decides
 
   terminal_block_info:
     X3: 
@@ -112,6 +278,10 @@ layout:
       X0: {order: 1}  # Earth terminals, in the IO column
 
       other: {order: 4}  # MSSB or other terminals
+      # relays: {order: 4}   # column for relay pins (R1:A1...); default: the other column
+      # breakers: {order: 4} # column for breaker pins used in point wiring (CB1:2)
+
+
 
 points:
   TT12-OAT:
@@ -123,7 +293,8 @@ points:
       point: UI1
 
     field_device:
-      label: TT12-OAT
+      label: TT12-OAT     # default: the point tag. field_device can be left out
+                          # when no route goes to a field_interface
       interfaces:
         signal:
           order: 1
@@ -134,6 +305,10 @@ points:
 
     wiring:
       signal:
+        # from: {point: UI1, interface: signal} | {terminal: X3-001} | {relay: R1, pin: 14}
+        # to:   {field_interface: signal} | {terminal: X8-001A} | {relay: R1, pin: A1}
+        #       | {cut_back: true} (cable screens only)
+        # circuit: SIGNAL   # force the wire colour (a wire_circuits name)
         from: {point: UI1, interface: signal}
         via: [X8-001B]
         labels: [8-001B, 8-001B]
@@ -154,10 +329,10 @@ points:
         to: {terminal: X8-002A}
 
       common_ground_to_terminal:
-        from: {terminal: X8-002B}
+        from: {terminal: X4-001}
         via: []
         labels: [48-001]
-        to: {terminal: X4-001}
+        to: {terminal: X8-002B}
       
       screen:
         from: {terminal: X0-001}
@@ -377,6 +552,37 @@ points:
         cable: {tag: CF-8-5, core: screen}
         to: {cut_back: true}     # new end: screen cut back and insulated at the device
 
+  PFR01-PF:
+    controller: SNC01
+    equipment: MSSB
+    description: Phase Fail Status
 
+    controller_point:
+      point: BI1
 
-  
+    # No field_device: everything on this point is wired inside the panel.
+
+    wiring:
+      status:
+        from: {point: BI1, interface: signal}
+        via: [X7-001A]
+        labels: [7-001A, 7-001A]
+        to: {relay: R1, pin: 14}         # N.O. contact
+
+      status_common:
+        from: {point: BI1, interface: common}
+        via: [X7-001B]
+        labels: [7-001B, 7-001B]
+        to: {relay: R1, pin: 11}         # pole 1 common
+
+      coil:
+        from: {terminal: X5-001}
+        via: []
+        labels: [5-001]
+        to: {relay: R1, pin: A1}
+
+      coil_return:
+        from: {terminal: X6-001}
+        via: []
+        labels: [6-001]
+        to: {relay: R1, pin: A2}

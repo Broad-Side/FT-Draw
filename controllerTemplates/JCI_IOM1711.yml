@@ -1,0 +1,107 @@
+# Terminal layout transcribed from drawioTemplates/libraries/build_libraries.py.
+# IOM terminals are marked with names only (no numbers on the housing), so
+# terminal: holds the printed name (IN1, ICOM1, OUT1 NO ...). Point keys use the
+# Metasys IOM names (IN1, OUT1); point_type gives the IO type.
+
+schema_version: 1
+
+controller:
+  manufacturer: Johnson Controls
+  model: IOM1711
+  controller_type: io_module
+
+drawing:
+  shape: JCI_IOM1711   # drawioTemplates/libraries/<shape>.drawio
+  point_template: generic_controller_point_2_connection
+  point_spacing_px: 64
+  group_spacing_px: 16
+
+points:
+  IN1:
+    point_type: BI
+    display_name: IN1
+    interfaces:
+      signal:
+        role: input
+        terminal: IN1
+      common:
+        role: signal_common
+        terminal: ICOM1
+        display_name: ICOM1
+
+  IN2:
+    point_type: BI
+    display_name: IN2
+    interfaces:
+      signal:
+        role: input
+        terminal: IN2
+      common:
+        role: signal_common
+        terminal: ICOM2
+        display_name: ICOM2
+
+  IN3:
+    point_type: BI
+    display_name: IN3
+    interfaces:
+      signal:
+        role: input
+        terminal: IN3
+      common:
+        role: signal_common
+        terminal: ICOM3
+        display_name: ICOM3
+
+  IN4:
+    point_type: BI
+    display_name: IN4
+    interfaces:
+      signal:
+        role: input
+        terminal: IN4
+      common:
+        role: signal_common
+        terminal: ICOM4
+        display_name: ICOM4
+
+power:
+  supply:
+    power_type: 24VAC
+    display_name: 24V~
+    interfaces:
+      common:
+        role: supply_common
+        terminal: COM
+      hot:
+        role: supply_hot
+        terminal: HOT
+
+networks:
+  sa_fc_bus:
+    network_type: RS485
+    display_name: SA / FC Bus
+    drawing_layout: generic_network_4_connection
+    interfaces:
+      data_plus:
+        role: data_plus
+        terminal: "+"
+        shape_point: BUS+
+      data_minus:
+        role: data_minus
+        terminal: "-"
+        shape_point: BUS-
+      common:
+        role: network_common
+        terminal: COM
+        shape_point: BUS_COM
+      shield_power:
+        role: shield_or_network_power
+        terminal: SHLD/PWR
+        shape_point: BUS_SHLD_PWR
+
+capabilities:
+  BI:
+    accepted_signal_types:
+      - dry_contact
+      - pulse_counter

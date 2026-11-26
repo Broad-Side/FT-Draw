@@ -28,19 +28,35 @@ python3 build_drawing.py project/testProject/points.yml -o output.drawio
 | `--controller-library <dir>` | Extra folder to search for controller templates; repeatable |
 | `--background <file>` | Use a different background drawing |
 | `--no-background` | Draw without a background |
+| `--device-library <dir>` | Extra folder to search for device templates (repeatable) |
+| `--relay-library <dir>` | Extra folder to search for relay type YAML (repeatable) |
 | `--ignore-terminal-order` | Warn instead of stopping when a route's terminals are out of order |
 | `--cables <file>` | Cable list. Default: `cables.yml` next to `points.yml` |
 | `--cable-library <dir>` | Extra folder to search for cable type YAML; repeatable |
+| `--no-terminal-strips` | Leave out the terminal strip pages |
+| `--no-breakers` | Leave out the Breakers page |
+| `--no-relays` | Leave out the Relays page |
+| `--no-rs485` | Leave out the RS485 layout pages |
+| `--no-ethernet` | Leave out the Ethernet layout pages |
+| `--no-snapshot` | Trial build: don't update the current revision's snapshot (see Revision clouds) |
+| `--issue` | No longer needed; accepted and ignored (every build saves the snapshot) |
+| `--no-revision-clouds` | Do not compare with the last issued revision |
+| `--revisions-dir <dir>` | Where snapshots are kept. Default: `revisions/` next to `points.yml` |
 
 `controllers.yml`, `panelDetails.yml`, `terminalBlocks.yml` and `terminal_strips.yml` in the project folder are not read by the builder yet.
 
 ## points.yml: top level
 
-A `points.yml` has four top-level keys. `schema_version`, `controllers` and `points` are required.
+A `points.yml` has nine top-level keys. `schema_version`, `controllers` and `points` are required.
 
 ```yaml
 schema_version: 4
 controllers: { ... }
+devices: { ... }
+relays: { ... }
+breakers: { ... }
+rs485_networks: { ... }
+ethernet_switches: { ... }
 layout: { ... }
 points: { ... }
 ```
@@ -49,6 +65,11 @@ points: { ... }
 | --- | --- | --- | --- |
 | `schema_version` | number | Yes | Must be `4` |
 | `controllers` | map | Yes | One entry per controller, keyed by its tag (e.g. `SNC01`) |
+| `devices` | map | No | Devices that are not controllers (VSDs, meters...), keyed by tag (see devices.\<tag>) |
+| `relays` | map | No | Panel relays, keyed by tag (see relays.\<tag>) |
+| `breakers` | map | No | Circuit breakers, keyed by tag (see breakers.\<tag>) |
+| `rs485_networks` | map | No | RS485 bus runs, one layout page each (see RS485 layout pages) |
+| `ethernet_switches` | map | No | Network switches, one Ethernet layout page each (see Ethernet layout pages) |
 | `layout` | map | No | Drawing positions and terminal block order (see Layout settings) |
 | `points` | map | Yes | One entry per IO point, keyed by its tag (e.g. `TT12-OAT`). Drawn in file order |
 
@@ -59,8 +80,121 @@ points: { ... }
 | `template` | text | Yes | Controller template name, e.g. `JCI_SNC25152`. Matched to a `.yml` file name, ignoring case; a vendor prefix is allowed either way (`SNC25152` finds `JCI_SNC25152.yml`) |
 | `drawing_name` | text | No | Page name in Draw.io. Taken from the first controller; default `Field Connections` |
 | `point_template` | text | No | Not used by the builder |
+| `rs485_mac_address` | number | No | Shown on the RS485 layout page and used in the default cable tags |
+| `description` | text | No | Not used by the builder |
 
 Templates are searched in this order: each `--controller-library` folder, the folder holding `points.yml`, `controllerTemplates/`, then the repo root.
+
+### devices.\<tag>
+
+Equipment on a network that is not a controller, such as a VSD or an energy meter. Defined once here, so the same tag can be used elsewhere later; put it on an RS485 network by listing the tag in that network's `order:`.
+
+```yaml
+devices:
+  SAF-01-VSD:
+    template: ABB_ACS580
+    description: Supply Air Fan VSD
+    rs485_mac_address: 9
+```
+
+| Key | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `template` | text | Yes | Device template name, e.g. `ABB_ACS580`, matched to a `.yml` file name the same way as controller templates |
+| `rs485_mac_address` | number | No | Shown on the RS485 layout page and used in the default cable tags |
+| `land_earth` | yes/no | No | Land the cable screen on the device's shield terminal. Default: the network's `land_earth`. Has no effect if the template has no shield terminal |
+| `max_master` | number | No | BACnet MS/TP max master. Shown on shapes with a `{max_master}` placeholder |
+| `description` | text | No | Shown on shapes with a `{description}` placeholder |
+
+Any other plain value on a device can be shown the same way through a placeholder of its name.
+
+A device tag may not also be a controller tag. Device templates are searched in each `--device-library` folder, `deviceTemplates/` next to `points.yml`, then `deviceTemplates/` in the repo.
+
+### Device template
+
+`deviceTemplates/<model>.yml`. Only `drawing.shape` and `networks` are read. A device's network uses the same roles as a controller's (see drawing.shape and networks), but any of them may be left out: a core with no terminal on the device passes straight through it, like the screen does at a controller. `data_plus` or `data_minus` is needed. The network used is the one named like the RS485 network's `bus:`, else the template's only network.
+
+```yaml
+drawing:
+  shape: ABB_ACS580       # drawioTemplates/libraries/ABB_ACS580.drawio; plain box if left out
+networks:
+  efb:
+    interfaces:
+      data_plus:  {role: data_plus,      terminal: 29, display_name: B+,   shape_point: B+}
+      data_minus: {role: data_minus,     terminal: 30, display_name: A-,   shape_point: A-}
+      reference:  {role: network_common, terminal: 31, display_name: DGND, shape_point: DGND}
+```
+
+### relays.\<tag>
+
+A relay in the panel. Wiring routes start or end on its pins (see Relay pins), the pins are drawn on the points page like panel terminals, and the relay itself is drawn on the Relays page.
+
+```yaml
+relays:
+  R1:
+    type: DPDT                 # relayTemplates/DPDT.yml
+    description: Phase fail relay
+    coil_circuit: 24VAC        # colour of the wire to A1
+    # coil_return_circuit: 24VAC_COM
+    # model: Finder 40.52
+```
+
+| Key | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `type` | text | Yes | Relay template name, e.g. `DPDT`, matched to a `.yml` file name the same way as controller templates |
+| `description` | text | No | Shown on the Relays page |
+| `model` | text | No | Part number, shown on the Relays page |
+| `coil_circuit` | text | No | A `layout.wire_circuits` name. A wire to the first coil pin (A1) with no circuit of its own is drawn in it, and a warning is printed if the wire to A1 comes from a terminal block on another circuit |
+| `coil_return_circuit` | text | No | The same for the second coil pin (A2). Default: `<coil_circuit>_COM` if that circuit exists (24VAC -> 24VAC_COM), else `coil_circuit` |
+
+Any other key stops the build. The number of contacts and the pin numbers come from the type, not from here. `relays:` must be at the top level: under `layout:` it stops the build. A relay tag may not also be a controller or device tag, or contain `:`. A relay no wire uses gets a warning.
+
+Relay templates are searched in each `--relay-library` folder, `relayTemplates/` next to `points.yml`, then `relayTemplates/` in the repo.
+
+### Relay template
+
+`relayTemplates/<type>.yml`, with IEC terminal numbers. `SPDT.yml` and `DPDT.yml` are included.
+
+```yaml
+drawing:
+  shape: Relay DPDT            # drawioTemplates/libraries/Relay DPDT.drawio
+coil: [A1, A2]                 # A1 = coil +, A2 = coil -
+poles:                         # one changeover contact per pole
+  1: {com: 11, nc: 12, "no": 14}
+  2: {com: 21, nc: 22, "no": 24}
+```
+
+Quote `"no"`: unquoted, YAML reads it as false (the builder copes with either). In the library shape, the dot at the end of each pin is an object with `point="<pin>"` (in draw.io: select the dot, Edit Data, add a `point` property), the same as controller shapes. A `{tag}` placeholder in the shape shows the relay tag. If the shape file is missing, a plain box is drawn instead.
+
+### breakers.\<tag>
+
+A circuit breaker in the panel. Each one is drawn on the Breakers page, grouped by voltage, with the wires on each pin. A wire from a breaker pin to a terminal also shows on that terminal's strip page, with the pin drawn as a terminal box (`CB2:2`).
+
+```yaml
+breakers:
+  CB2:
+    voltage: 24VAC
+    poles: 1
+    rating: 4A
+    curve: C
+    description: Controller 24VAC
+    connections:                       # pin: the wires on it
+      1: [{to: TX1 24V, label: 24VAC-1}]                              # line side
+      2: [{to: X5-001, label: 5-001}, {to: X5-002, label: 5-002}]     # load side
+```
+
+| Key | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `voltage` | text | Yes | The group on the Breakers page, e.g. `240VAC`, `24VAC`, `24VDC`, `12VDC`. Spaces and case don't matter (`24 vac` is `24VAC`) |
+| `poles` | 1-4 | No | Default 1. Pins are IEC numbered: pole *n* has line pin 2*n*-1 and load pin 2*n* (2P = 1/2 and 3/4) |
+| `rating`, `curve` | text | No | Shown in the breaker box, e.g. `6A`, `C` |
+| `model` | text | No | Shown in the breaker box |
+| `description` | text | No | Shown above the breaker |
+| `circuit` | text | No | A `layout.wire_circuits` name for the colour of its wires. Default: the voltage, if a circuit has that name (24VAC, 24VDC) |
+| `connections` | map | No | Pin -> list of wires `{to, label}` (a single wire can be written without the list). `to` is a terminal (`X5-001`), another relay or breaker pin (`CB1:2`, `R1:A1`), or any text (`TX1 24V`). `label` is the wire number |
+
+Any other key stops the build. A breaker tag may not also be a controller, device or relay tag, or contain `:`. A wire to a terminal whose block is on a different circuit (a 24VDC breaker feeding X5, 24VAC) gives a warning. Connections are panel wiring: they appear on the Breakers page and strip pages, not on the points page.
+
+Point wiring can also start or end on a breaker pin, `{breaker: CB4, pin: 2}`, the same way as a relay pin (see Relay pins). It is then drawn on the points page in the `breakers` column of `terminal_blocks_order` (default: the `other` column), and listed on the Breakers page too.
 
 ## points.yml: a point
 
@@ -73,7 +207,7 @@ Each entry under `points:` is one controller IO wired to one field device. Its k
 | `description` | text | No | Second line under the tag |
 | `controller_point.point` | text | Yes | IO name in the controller template, e.g. `UI1`. Each IO can be used by only one point |
 | `field_device.label` | text | No | Device name drawn at the right; default is the point tag |
-| `field_device.interfaces` | map | Yes | The device's terminals, at least one |
+| `field_device.interfaces` | map | Yes, unless no route goes to a `field_interface` | The device's terminals, at least one. A point wired only inside the panel (e.g. a BI wired to a relay contact) can leave `field_device` out |
 | `wiring` | map | No | The connections to draw, one entry per wire run (see Wiring routes) |
 
 ### field\_device.interfaces.\<name>
@@ -101,10 +235,10 @@ wiring:
 
 | Key | Allowed forms | Rule |
 | --- | --- | --- |
-| `from` | `{point, interface}` or `{terminal}` | `interface` must exist on that IO in the controller template |
-| `via` | list of terminal names | May be empty `[]` |
+| `from` | `{point, interface}`, `{terminal}`, `{relay, pin}` or `{breaker, pin}` | `interface` must exist on that IO in the controller template |
+| `via` | list of terminal names | May be empty `[]`. Can't include a relay or breaker pin |
 | `labels` | list of text | Exactly `len(via) + 1` entries. An empty entry draws no label |
-| `to` | `{field_interface}`, `{terminal}` or `{cut_back: true}` | `field_interface` must be declared under the point's `field_device.interfaces`. `cut_back` is only for cable screens (see Cable screens) |
+| `to` | `{field_interface}`, `{terminal}`, `{relay, pin}`, `{breaker, pin}` or `{cut_back: true}` | `field_interface` must be declared under the point's `field_device.interfaces`. `cut_back` is only for cable screens (see Cable screens) |
 | `cable` | `{tag, core}` | Optional. The cable the wire out to the field device runs in. Only on routes that end at a `field_interface` or `cut_back`. `tag` must be in `cables.yml`; `core` must be one of that cable type's cores |
 
 ### Cables
@@ -135,7 +269,7 @@ cable_types:
 | Key | Required | Meaning |
 | --- | --- | --- |
 | `pairs` + `pair_colours` | One of these or `cores` | Cores are named `<pair>-<colour>`: `1-white`, `1-black`, `2-white`... |
-| `cores` | One of these or `pairs` | List of core names as written, e.g. `[white, black, red]` |
+| `cores` | One of these or `pairs` | List of core colours, e.g. `[white, black, red]`. A core can also be a two-colour map `{colour: blue, draw: "#00ADEF", stripe: white, stripe_draw: "#B3B3B3"}` (keys as in Panel wire colours); it is named `<colour>/<stripe>`, e.g. `blue/white`, and drawn striped |
 | `screen` | No | `true` adds a core called `screen` |
 | `symbol` | No | Short code such as `A`. Not drawn yet; for legends and cable schedules |
 | `description`, `conductor_mm2`, `sheath_colour`, `voltage_rating`, `fire_rating`, `manufacturer`, `part_number` | No | For reference; not checked |
@@ -239,7 +373,7 @@ A field wire in a cable is drawn in its core's colour instead (`1-white` is whit
 
 Any other key stops the build (keys are case-sensitive, so `Draw` is not `draw`).
 
-A wire with a `stripe` is drawn with draw.io's wire shape (`shape=wire;dashed=1`): the main colour is the line (`fillColor`) and the stripe colour is dashed over it (`strokeColor`). A white stripe on a white page reads as gaps in the main colour.
+A wire with a `stripe` is drawn with draw.io's wire shape (`shape=wire;dashed=1;dashPattern=8 2`): the main colour (`fillColor`) takes 8 parts and the stripe (`strokeColor`) 2, so orange/white reads as orange with a white stripe, not white with orange. Draw white as a grey (e.g. `#B3B3B3`), or it disappears on a white page.
 
 Colours: `red`, `black`, `blue`, `dark-blue`, `light-blue`, `white`, `grey`, `brown`, `orange`, `yellow`, `green`, `green-yellow`, `violet`, `pink`, or a `#hex` value. White is drawn mid grey and green-yellow plain green so they show on a white page; `draw:` overrides the line colour. Without `wire_circuits`, panel wires are drawn black as before.
 
@@ -251,6 +385,30 @@ A terminal is named `<block>-<number>`, e.g. `X8-001B`. The part before the firs
 - A route between two panel terminals that is written backwards (e.g. `from: X8-002B`, `to: X4-001`) is flipped automatically, with its `via` and `labels`, and a note is printed.
 - Any other out-of-order route stops the build unless `--ignore-terminal-order` is used.
 - A terminal name used in several routes is drawn once; later routes wire back to it.
+
+### Relay pins
+
+`{relay: R1, pin: A1}` as a route's `from` or `to` lands the wire on a relay pin. `relay` must be under `relays:` and `pin` must be one of its type's pins (`A1`, `A2`, `11`, `12`, `14`...). On the points page the pin is drawn as a terminal named `R1:A1` in the `relays` column of `terminal_blocks_order` (default: the `other` column), so `relays: {order: 4}` there moves it. Like any terminal it is drawn once and later routes wire back to it, and routes must still run in column order; a route between a panel terminal and a relay pin written backwards is flipped. A cable can't end on a relay pin.
+
+```yaml
+  PFR01-PF:
+    controller: SNC01
+    description: Phase Fail Status
+    controller_point: {point: BI1}
+    wiring:
+      status:
+        from: {point: BI1, interface: signal}
+        via: [X7-001A]
+        labels: [7-001A, 7-001A]
+        to: {relay: R1, pin: 14}       # N.O. contact
+      coil:
+        from: {terminal: X5-001}
+        via: []
+        labels: [5-001]
+        to: {relay: R1, pin: A1}
+```
+
+On a terminal strip page a wire to a relay pin shows `R1:A1` as its far end. Wire numbers to a relay pin are not checked against the numbering rule.
 
 ### Shared controller terminals
 
@@ -303,7 +461,119 @@ points:
 | `shared_connection` | Yes | Same value on two IO = one physical terminal. Drawn once and reused |
 | `role` | No | For reference |
 
-`controller`, `drawing`, `networks` and `capabilities` sections are for reference and are not read by the builder.
+`controller`, `power` and `capabilities` sections are for reference and are not read by the builder. `drawing.shape` and `networks` are read only for RS485 layout pages.
+
+### drawing.shape and networks (RS485 pages)
+
+```yaml
+drawing:
+  shape: JCI_SNC25152_Lower     # drawioTemplates/libraries/JCI_SNC25152_Lower.drawio
+networks:
+  sa_bus:
+    interfaces:
+      power:      {role: network_power,  terminal: 1, shape_point: SA_PWR}
+      common:     {role: network_common, terminal: 2, shape_point: SA_COM}
+      data_minus: {role: data_minus,     terminal: 3, shape_point: SA-}
+      data_plus:  {role: data_plus,      terminal: 4, shape_point: SA+}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `drawing.shape` | Library shape drawn for this controller. Without it, `<template>_Lower.drawio` then `<template>.drawio` are tried, then a plain box is drawn |
+| `networks.<bus>.interfaces.<name>.role` | Which bus core the terminal carries: `shield`, `network_power` or `shield_or_network_power` (the earth core), `network_common`, `data_minus`, `data_plus`. All four are needed |
+| `networks.<bus>.interfaces.<name>.shape_point` | The `point` name of that terminal on the library shape. Required when a shape is used |
+
+#### Placeholders in a shape
+
+A label in a library shape can hold placeholders in braces, which are filled on the RS485 page:
+
+| Placeholder | Filled with |
+| --- | --- |
+| `{tag}` | The controller or device tag |
+| `{mac}` | Its `rs485_mac_address` |
+| `{baud}`, `{data_bits}`, `{parity}`, `{stop_bits}` | The RS485 network's settings |
+| `{<key>}` | Any other plain value on the controller or device entry (e.g. `{max_master}`, `{description}`), else on the network |
+
+An unknown or unset placeholder is left blank. Inline font sizes (`font-size: 24px`) are shrunk with the shape. When a shape has placeholders, its name strip is not replaced with the tag and MAC address; write them where you want them, e.g. `<b>{tag}</b><br>MAC: {mac}` (as on `ABB_ACS580`).
+
+Shapes are searched in the folder holding `points.yml`, then `drawioTemplates/libraries/`. They must be saved uncompressed and be one grouped shape.
+
+## Breakers page
+
+Added after the terminal strip pages when `breakers:` has any entries. Breakers are grouped by voltage in the order of `layout.breaker_groups` (default `[240VAC, 24VAC, 24VDC, 12VDC]`); any other voltage gets its own group after those, and empty groups are left out. Groups flow down three columns per page, with the group heading repeated at the top of a column it continues into, and onto more pages (`Breakers (2)`...) if needed.
+
+Each breaker is drawn as a box with its tag, rating, curve, poles and model, one row per pole: line pin (odd) on the left, load pin (even) on the right. Like a terminal strip, every wire on a pin is drawn to its far end, a terminal box or text, with its wire number; a pin with several wires is drawn taller. Wires from point wiring that land on a breaker pin are listed too.
+
+## Relays page
+
+Added after the terminal strip pages when `relays:` has any entries (more pages if they don't fit). Each relay is drawn from its library shape with its tag, description, type, model and coil circuit above it. Every pin with a wire gets a short lead, in the wire's colour, to a vertical label listing what lands on it as `wire number > far end` (e.g. `7-001A > X7-001A`); pins in the top half of the shape lead upwards, the rest downwards. Unused pins have no lead.
+
+## RS485 layout pages
+
+Each entry under `rs485_networks` adds one page (more if it needs more than three rows). The controllers are drawn left to right in `order`, at the size of the library shapes, joined by a cable symbol. The four bus cores run under them; at each controller the incoming and outgoing cores land on the same bus terminal (double ferrule) at the ferrule circles. The RS485 note (`drawioTemplates/notes/RS485_Note.drawio`) is drawn at the top right.
+
+```yaml
+rs485_networks:
+  network_1:
+    order: [SNC01, SNC02, XPM09090, terminals-1]
+    cable_type: RS-485                   # cableTypes/*.yml
+    cores: [+, -, common]                # what each RS-485 core carries; the screen is earth
+    terminals:
+      terminals-1: [X0-001, -, -, -]     # [earth, common, +, -]
+```
+
+| Key | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `order` | list | Yes | Controller and device tags and `terminals` entries in run order. A `terminals` entry may only be first or last. A bare list (`network_1: [SNC01, SNC02]`) also works |
+| `terminals.<name>` | list or map | No | Panel terminals at the start or end of the run. List order is `[earth, common, +, -]`, with `-` (or `~`) for a core that is not landed. Map form: `{earth: X0-001, minus: X0-003, wiring: panel}` (also `common`, `plus`, `labels`) |
+| `terminals.<name>.wiring` | text | No | `panel` (default): the leg between the controller and these terminals is panel wiring. No cable is drawn, only the landed cores run, each labelled with its wire number (X0-001 → `0-001`) and coloured by its terminal block's circuit. The controller sends out only the landed cores. `cable`: drawn as a cable like the rest of the run |
+| `terminals.<name>.labels` | map | No | Wire numbers to use instead, e.g. `{earth: X0-001}` |
+| `bus` | text | No | Network in each controller template. Default `sa_bus`; a template with only `sa_fc_bus` is matched too |
+| `cables` | list | No | Cable tag for each gap in `order`. Default `<prefix>-<MAC><MAC>` with each MAC address as two digits and `00` for a terminals entry, e.g. `N1-0706`, `N1-0800` |
+| `cable_prefix` | text | No | Prefix of the default cable tags. Default `N` and the number at the end of the network name (`network_2` → `N2`); a name with no number uses its position under `rs485_networks` |
+| `cable_type` | text | No | Cable type (from `cableTypes/`) used for every cable on the run. Its core colours are used for the lines |
+| `cable` | text | No | Instead of `cable_type`: a `cables.yml` tag whose type is used. That cable then counts as used (no "no wire uses it" warning) |
+| `cores` | list | With `cable_type` | What each core of the cable type carries, in the type's `cores` order: `+`, `-`, `common` (or `earth`). The screen is the earth core when earth is not listed |
+| `colours` | map | No | Override a line's colour, e.g. `{earth: green}` or `{plus: {colour: blue, stripe: white}}`. Without a cable type the defaults are earth green, common red, minus black, plus grey |
+| `drawing_name` | text | No | Page name and title block Drawing Name. Default `RS485 Layout - <network>` |
+| `baud`, `data_bits`, `parity`, `stop_bits` | value | No | Network settings, e.g. `baud: 38400`, `data_bits: 8`, `parity: "N"`, `stop_bits: 1`. Shown on library shapes that have `{baud}`, `{data_bits}`, `{parity}`, `{stop_bits}` placeholders. Other spellings such as `BAUD`, `Data Bits` and `StopBit` are read too. Any other plain value on the network can be shown through a placeholder of its name |
+| `land_earth` | yes/no | No | Default `no`: the earth core (cable screen) is joined straight through at each controller and only lands on panel terminals. `yes` lands it on each controller's first bus terminal like the other cores. A device can override this with its own `land_earth` |
+
+Cores are drawn top to bottom as earth, common, minus, plus, matching JCI terminals 1-4. The earth core is the cable screen: it runs through every controller without landing (SA PWR / FC SHD are left unconnected) and is earthed only on the `terminals` entry.
+
+Terminals named under `terminals` also appear on the terminal strip pages. With panel wiring the other end is the controller's bus terminal (e.g. `CGM01-SA_COM-(2)`), or for the earth core carried through the controller, the screen of the cable on its far side (e.g. `N1-1314-(screen)`), and likewise for a core that passes through a device with no terminal for it; with cable wiring it is the cable core (e.g. `N1-1400-(SHD)`).
+
+When a row is full the run continues on the next row: the cable is drawn at both ends with "To …" and "From …".
+
+| `layout.rs485` key | Default | Meaning |
+| --- | --- | --- |
+| `scale` | `0.2594` | Size of the library shapes on the page |
+| `note` | `drawioTemplates/notes/RS485_Note.drawio` | Note copied onto every RS485 page, at its own position. `false` leaves it out |
+
+## Ethernet layout pages
+
+Each entry under `ethernet_switches` adds a page named `Ethernet Layout - <tag>`. The switch is drawn as a box with its display name and model and one row per port (`Port 01`, `Port 02` ...). Each connected port is wired left to the name of what plugs into it; unused ports are drawn with no wire.
+
+```yaml
+ethernet_switches:
+  Switch_1:
+    display_name: Switch
+    model: FT-5
+    ports: 5
+    connections:            # port number: what plugs into it
+      1: SNC01
+      2: SNC02
+    uplink: {port: 5, to: DF-01}
+```
+
+| Key | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `ports` | number | Yes | Number of ports on the switch. Up to about 45 fit on a page |
+| `connections` | map | No | Port number → what plugs into it: a controller tag or any text |
+| `uplink` | map | No | `{port, to}`: the uplink port and what it goes to. Drawn like a connection |
+| `display_name` | text | No | Large title in the box. Default the switch tag |
+| `model` | text | No | Second line in the box |
+| `drawing_name` | text | No | Page name and title block Drawing Name. Default `Ethernet Layout - <tag>` |
 
 ## Layout settings
 
@@ -323,7 +593,8 @@ Everything under `layout:` is optional. Values are Draw.io units (px).
 | `wire_circuits` | none | Circuit name -> wire colour (see Panel wire colours) |
 | `role_circuits` | `{signal_common: 0VDC}` | Controller interface role -> circuit |
 | `default_circuit` | `SIGNAL` | Circuit for wires nothing else decides |
-| `terminal_blocks` | none | Column for each terminal block: `X8: {order: 3}`. Lower order = closer to the controller. `other` covers names with no block; default is one past the highest |
+| `terminal_blocks` | none | Column for each terminal block: `X8: {order: 3}`. Lower order = closer to the controller. `other` covers names with no block; default is one past the highest. `relays` and `breakers` set the column for relay and breaker pins used in point wiring (default: the `other` column) |
+| `breaker_groups` | `[240VAC, 24VAC, 24VDC, 12VDC]` | Group order on the Breakers page |
 | `background` | `backgroundTemplates/Background.drawio` | Background drawing, relative to the repo root |
 
 ### How the page is laid out
@@ -387,6 +658,24 @@ Rev,Date,Description,Drafter,Reviewer
 - The last line fills `Rev_Number_text` and `Rev_Details_text` (unless `projectDetails.yml` sets `Rev_Number` / `Rev_Details`).
 - Every line gets a row in the revision history table, newest at the top. The four `*_History` boxes are the template row, and the oldest revision goes in it (just above the REV / DATE header). Each newer revision is a copy of that row, drawn one row higher (by the height of `Rev_Number_History`), so the list grows up the page.
 - Dates written `YYYY-MM-DD` or `YY-MM-DD` are shown as `DD/MM/YY`. Anything else is shown as written.
+
+### Revision clouds
+
+Each build is compared with the last issued revision, and what changed is drawn inside a red revision cloud with a triangle holding the current revision number.
+
+1. Every build saves its clean output (no clouds) as `revisions/rev<Rev>.drawio`, using the `Rev` of the last line of `revHistory.csv`, replacing that revision's snapshot. Use `--no-snapshot` for a trial build that should not replace it.
+2. To start the next revision, add its line to `revHistory.csv` **before** changing `points.yml`. That freezes the previous revision's snapshot as the last build made while it was current; earlier snapshots are never touched again.
+3. Every build from then on is compared with the snapshot of the latest earlier revision that has one, and clouds what changed. If the revision just before has no snapshot, a NOTE says which one it was compared with instead. The output keeps its clouds; the snapshot does not.
+
+| Clouded | Not clouded |
+| --- | --- |
+| Anything added or removed: points, wires, terminals, controllers, cables, pages | The background and title block |
+| Changed text (wire numbers, labels, MAC addresses, tags) | An item that has only moved: its text, colour or connections must change too |
+| A changed colour, line style or wire end | Edits made by hand in draw.io after a build |
+
+Items are matched by draw.io id, and ids name what an item is (the route and which wire, the terminal at the other end of a strip wire, the two things an RS485 cable joins), never its position or place in a list, so items that only move are not clouded. Changes within 30px of each other share one cloud. Removed items are clouded where they used to be, but only if something is drawn at that spot now; a removal from a spot that is now empty (e.g. after the page layout moved) is not clouded, and whatever replaced it is clouded where it now is. Clouds are kept inside the page border.
+
+Pages are matched by name. A page whose name is new, such as the page of a renamed RS485 network, is compared with an old page of the same kind (the part of the name before " - ") that no other page matched, so a rename clouds only what really changed (e.g. the cable tags). The clouds are on their own layer, "Revision clouds", so they can be hidden, moved or deleted in draw.io.
 
 ## Errors, warnings and notes
 

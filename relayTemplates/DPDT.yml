@@ -1,0 +1,15 @@
+# Double pole changeover relay (DPDT), IEC terminal numbers.
+# Read by build_drawing.py for relays: entries with type: DPDT.
+
+relay:
+  description: DPDT relay (2 changeover contacts)
+
+drawing:
+  shape: Relay DPDT          # drawioTemplates/libraries/Relay DPDT.drawio
+                             # each pin dot there has point="<pin>"
+
+coil: [A1, A2]               # A1 = coil +, A2 = coil -
+
+poles:                       # one changeover contact per pole
+  1: {com: 11, nc: 12, "no": 14}
+  2: {com: 21, nc: 22, "no": 24}

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="FT-Draw">
+  <diagram name="RS485 Note" id="RS485_Note">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1654" pageHeight="1169">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rs485_note_1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;rotation=-90;fillColor=default;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="170" width="36" x="1489.9499999999998" y="-37" as="geometry" />
+        </mxCell>
+        <mxCell id="rs485_note_2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="36" width="30.6" x="1422.5900000000001" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rs485_note_3" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#60A917;strokeWidth=2;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1326.5900000000001" y="33" as="sourcePoint" />
+            <mxPoint x="1446.5900000000001" y="33" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rs485_note_4" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#FF3333;strokeWidth=2;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1326.5900000000001" y="43" as="sourcePoint" />
+            <mxPoint x="1452.5900000000001" y="43" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rs485_note_5" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1326.5900000000001" y="53" as="sourcePoint" />
+            <mxPoint x="1452.5900000000001" y="53" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rs485_note_6" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#B3B3B3;strokeWidth=2;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1326.5900000000001" y="63" as="sourcePoint" />
+            <mxPoint x="1446.5900000000001" y="63" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rs485_note_7" parent="1" style="shape=mxgraph.basic.arc;html=1;startAngle=0;endAngle=0.5;strokeWidth=2;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="36" width="30.6" x="1422.5900000000001" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rs485_note_8" parent="1" style="shape=dimension;whiteSpace=wrap;html=1;align=center;points=[];verticalAlign=bottom;spacingBottom=3;labelBackgroundColor=none;" value="Max 50mm" vertex="1">
+          <mxGeometry height="23.35" width="100" x="1326.59" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="rs485_note_9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div style=&quot;&quot;&gt;&lt;ul&gt;&lt;li style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Sheathing and Shielding to be stripped back a &lt;b&gt;maximum&lt;/b&gt; of 50mm for all RS485 Terminations&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Correct Cable ferrules added on all terminations (single and double as required)&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;120ohm Resistor installed at end of every run, if device does not have inbuilt resistor&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="288.24" x="1304.71" y="93" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -6,6 +6,7 @@ controller:
   controller_type: programmable_controller
 
 drawing:
+  shape: JCI_SNC25152_Lower   # drawioTemplates/libraries/<shape>.drawio
   point_template: generic_controller_point_2_connection
   point_spacing_px: 64
   group_spacing_px: 16
@@ -571,7 +572,41 @@ points:
         display_name: C 3/4
         shared_connection: AO_COMMON_3_4
 
+power:
+  supply:
+    power_type: 24VAC
+    display_name: 24V~
+    interfaces:
+      common:
+        role: supply_common
+        terminal: 1
+      hot:
+        role: supply_hot
+        terminal: 2
+
 networks:
+  fc_bus:
+    network_type: RS485
+    display_name: FC Bus
+    drawing_layout: generic_network_4_connection
+    interfaces:
+      shield:
+        role: shield
+        terminal: 1
+        shape_point: FC_SHD
+      common:
+        role: network_common
+        terminal: 2
+        shape_point: FC_COM
+      data_minus:
+        role: data_minus
+        terminal: 3
+        shape_point: FC-
+      data_plus:
+        role: data_plus
+        terminal: 4
+        shape_point: FC+
+
   sa_bus:
     network_type: RS485
     display_name: SA Bus
@@ -580,15 +615,28 @@ networks:
       power:
         role: network_power
         terminal: 1
+        shape_point: SA_PWR
       common:
         role: network_common
         terminal: 2
-      shield:
-        role: shield
+        shape_point: SA_COM
+      data_minus:
+        role: data_minus
         terminal: 3
-      data:
-        role: differential_data
+        shape_point: SA-
+      data_plus:
+        role: data_plus
         terminal: 4
+        shape_point: SA+
+
+  ethernet:
+    network_type: Ethernet
+    display_name: Ethernet (BACnet/IP)
+    interfaces:
+      port:
+        role: rj45
+        terminal: ETH
+        shape_point: ETH
 
 capabilities:
   UI:

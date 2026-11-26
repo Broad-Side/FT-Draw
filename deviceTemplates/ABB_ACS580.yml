@@ -1,0 +1,40 @@
+# ABB ACS580 general purpose variable speed drive.
+# Device template: only drawing.shape and networks are read by the builder,
+# for the RS485 layout pages. Other sections are for reference.
+
+device:
+  manufacturer: ABB
+  model: ACS580
+  description: Variable Speed Drive
+  category: vsd
+
+drawing:
+  shape: ABB_ACS580          # drawioTemplates/libraries/ABB_ACS580.drawio
+
+networks:
+  efb:
+    network_type: RS485
+    display_name: X5 Embedded fieldbus (EFB)
+    protocols: [Modbus RTU, BACnet MS/TP, N2]
+    notes: >
+      S4 TERM: set ON when the drive is the first or last unit on the link.
+      S5 BIAS: switch on the bias resistors on one unit only.
+      No screen terminal on X5: the cable screen is clamped to the grounding
+      clamp at the drive, so the earth core is not listed here and passes
+      through the drive on the RS485 page (land_earth: true has no effect).
+    interfaces:
+      data_plus:
+        role: data_plus
+        terminal: 29
+        display_name: B+
+        shape_point: B+
+      data_minus:
+        role: data_minus
+        terminal: 30
+        display_name: A-
+        shape_point: A-
+      reference:
+        role: network_common
+        terminal: 31
+        display_name: DGND
+        shape_point: DGND

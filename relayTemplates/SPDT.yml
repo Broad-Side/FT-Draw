@@ -1,0 +1,14 @@
+# Single pole changeover relay (SPDT), IEC terminal numbers.
+# Read by build_drawing.py for relays: entries with type: SPDT.
+
+relay:
+  description: SPDT relay (1 changeover contact)
+
+drawing:
+  shape: Relay SPDT          # drawioTemplates/libraries/Relay SPDT.drawio
+                             # each pin dot there has point="<pin>"
+
+coil: [A1, A2]               # A1 = coil +, A2 = coil -
+
+poles:                       # one changeover contact per pole
+  1: {com: 11, nc: 12, "no": 14}

@@ -1,0 +1,310 @@
+# Terminal layout transcribed from drawioTemplates/libraries/build_libraries.py.
+# IOM terminals are marked with names only (no numbers on the housing), so
+# terminal: holds the printed name (IN1, ICOM1, OUT1 NO ...). Point keys use the
+# Metasys IOM names (IN1, OUT1); point_type gives the IO type.
+
+schema_version: 1
+
+controller:
+  manufacturer: Johnson Controls
+  model: IOM4711
+  controller_type: io_module
+
+drawing:
+  shape: JCI_IOM4711   # drawioTemplates/libraries/<shape>.drawio
+  point_template: generic_controller_point_2_connection
+  point_spacing_px: 64
+  group_spacing_px: 16
+
+points:
+  15V_SUPPLY_1:
+    point_type: SUPPLY
+    display_name: "+15V"
+    interfaces:
+      supply:
+        role: supply_positive
+        terminal: "+15V"
+
+  IN1:
+    point_type: UI
+    display_name: IN1
+    interfaces:
+      signal:
+        role: input
+        terminal: IN1
+      common:
+        role: signal_common
+        terminal: ICOM1
+        display_name: ICOM1
+
+  IN2:
+    point_type: UI
+    display_name: IN2
+    interfaces:
+      signal:
+        role: input
+        terminal: IN2
+      common:
+        role: signal_common
+        terminal: ICOM2
+        display_name: ICOM2
+
+  15V_SUPPLY_2:
+    point_type: SUPPLY
+    display_name: "+15V"
+    interfaces:
+      supply:
+        role: supply_positive
+        terminal: "+15V"
+
+  IN3:
+    point_type: UI
+    display_name: IN3
+    interfaces:
+      signal:
+        role: input
+        terminal: IN3
+      common:
+        role: signal_common
+        terminal: ICOM3
+        display_name: ICOM3
+
+  IN4:
+    point_type: UI
+    display_name: IN4
+    interfaces:
+      signal:
+        role: input
+        terminal: IN4
+      common:
+        role: signal_common
+        terminal: ICOM4
+        display_name: ICOM4
+
+  15V_SUPPLY_3:
+    point_type: SUPPLY
+    display_name: "+15V"
+    interfaces:
+      supply:
+        role: supply_positive
+        terminal: "+15V"
+
+  IN5:
+    point_type: UI
+    display_name: IN5
+    interfaces:
+      signal:
+        role: input
+        terminal: IN5
+      common:
+        role: signal_common
+        terminal: ICOM5
+        display_name: ICOM5
+
+  IN6:
+    point_type: UI
+    display_name: IN6
+    interfaces:
+      signal:
+        role: input
+        terminal: IN6
+      common:
+        role: signal_common
+        terminal: ICOM6
+        display_name: ICOM6
+
+  IN7:
+    point_type: BI
+    display_name: IN7
+    interfaces:
+      signal:
+        role: input
+        terminal: IN7
+      common:
+        role: signal_common
+        terminal: ICOM7
+        display_name: ICOM7
+
+  IN8:
+    point_type: BI
+    display_name: IN8
+    interfaces:
+      signal:
+        role: input
+        terminal: IN8
+      common:
+        role: signal_common
+        terminal: ICOM8
+        display_name: ICOM8
+
+  OUT1:
+    point_type: BO
+    display_name: OUT1
+    interfaces:
+      output:
+        role: switched_output
+        terminal: OUT1
+      common:
+        role: output_common
+        terminal: OCOM1
+        display_name: OCOM1
+
+  OUT2:
+    point_type: BO
+    display_name: OUT2
+    interfaces:
+      output:
+        role: switched_output
+        terminal: OUT2
+      common:
+        role: output_common
+        terminal: OCOM2
+        display_name: OCOM2
+
+  OUT3:
+    point_type: BO
+    display_name: OUT3
+    interfaces:
+      output:
+        role: switched_output
+        terminal: OUT3
+      common:
+        role: output_common
+        terminal: OCOM3
+        display_name: OCOM3
+
+  OUT4:
+    point_type: CO
+    display_name: OUT4
+    interfaces:
+      output:
+        role: configurable_output
+        terminal: OUT4
+      common:
+        role: output_common
+        terminal: OCOM4
+        display_name: OCOM4
+
+  OUT5:
+    point_type: CO
+    display_name: OUT5
+    interfaces:
+      output:
+        role: configurable_output
+        terminal: OUT5
+      common:
+        role: output_common
+        terminal: OCOM5
+        display_name: OCOM5
+
+  OUT6:
+    point_type: CO
+    display_name: OUT6
+    interfaces:
+      output:
+        role: configurable_output
+        terminal: OUT6
+      common:
+        role: output_common
+        terminal: OCOM6
+        display_name: OCOM6
+
+  OUT7:
+    point_type: CO
+    display_name: OUT7
+    interfaces:
+      output:
+        role: configurable_output
+        terminal: OUT7
+      common:
+        role: output_common
+        terminal: OCOM7
+        display_name: OCOM7
+
+  OUT8:
+    point_type: AO
+    display_name: OUT8
+    interfaces:
+      signal:
+        role: analog_output
+        terminal: OUT8
+      common:
+        role: signal_common
+        terminal: OCOM8
+        display_name: OCOM8
+
+  OUT9:
+    point_type: AO
+    display_name: OUT9
+    interfaces:
+      signal:
+        role: analog_output
+        terminal: OUT9
+      common:
+        role: signal_common
+        terminal: OCOM9
+        display_name: OCOM9
+
+power:
+  supply:
+    power_type: 24VAC
+    display_name: 24V~
+    interfaces:
+      common:
+        role: supply_common
+        terminal: COM
+      hot:
+        role: supply_hot
+        terminal: HOT
+
+networks:
+  sa_fc_bus:
+    network_type: RS485
+    display_name: SA / FC Bus
+    drawing_layout: generic_network_4_connection
+    interfaces:
+      data_plus:
+        role: data_plus
+        terminal: "+"
+        shape_point: BUS+
+      data_minus:
+        role: data_minus
+        terminal: "-"
+        shape_point: BUS-
+      common:
+        role: network_common
+        terminal: COM
+        shape_point: BUS_COM
+      shield_power:
+        role: shield_or_network_power
+        terminal: SHLD/PWR
+        shape_point: BUS_SHLD_PWR
+
+capabilities:
+  UI:
+    accepted_signal_types:
+      - thermistor_10k
+      - thermistor_1k
+      - rtd
+      - dry_contact
+      - voltage_0_10v
+      - current_4_20ma
+
+  BI:
+    accepted_signal_types:
+      - dry_contact
+      - pulse_counter
+
+  AO:
+    available_output_types:
+      - voltage_0_10v
+      - current_4_20ma
+
+  BO:
+    available_output_types:
+      - triac
+
+  CO:
+    available_output_types:
+      - triac
+      - voltage_0_10v

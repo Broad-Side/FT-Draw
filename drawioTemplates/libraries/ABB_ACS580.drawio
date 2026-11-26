@@ -1,0 +1,82 @@
+<mxfile host="Electron">
+  <diagram name="ABB ACS580 Variable Speed Drive" id="ABB_ACS580">
+    <mxGraphModel dx="548" dy="330" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grp" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="452" width="428" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="name_strip" connectable="0" parent="grp" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#333333;spacing=0;" value="&lt;b&gt;&lt;font style=&quot;font-size:38px&quot;&gt;{tag}&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:27px&quot;&gt;MAC: {mac}&lt;/font&gt;" vertex="1">
+          <mxGeometry height="452" width="256" x="172" y="0" as="geometry" />
+        </mxCell>
+      <mxCell id="a1" connectable="0" parent="grp" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;strokeColor=#666666;strokeWidth=2;fillColor=#F2F2F2;" value="" vertex="1">
+          <mxGeometry height="452" width="160" as="geometry" y="0" />
+        </mxCell>
+        <mxCell id="a17" connectable="0" parent="grp" style="text;html=1;align=right;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#FF000F;strokeColor=none;fillColor=none;" value="ABB" vertex="1">
+          <mxGeometry height="26" width="80" x="70" y="6" as="geometry" />
+        </mxCell>
+        <mxCell id="a18" connectable="0" parent="grp" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#3C3C3C;strokeColor=#1A1A1A;" value="" vertex="1">
+          <mxGeometry height="200" width="120" x="20" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="a19" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDE3DD;strokeColor=#1A1A1A;fontFamily=Courier New;fontSize=9;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=4;spacing=0;" value="Max Master: {max_master}&lt;br&gt;Baud: {baud}&lt;br&gt;Data Bits: {data_bits}&lt;br&gt;Parity: {parity}&lt;br&gt;Stop Bits: {stop_bits}" vertex="1">
+          <mxGeometry height="104" width="100" x="30" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a20" connectable="0" parent="grp" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D9D9D9;strokeColor=#1A1A1A;" value="" vertex="1">
+          <mxGeometry height="76" width="100" x="30" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="a21" connectable="0" parent="grp" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#666666;" value="" vertex="1">
+          <mxGeometry height="14" width="32" x="64" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="a22" connectable="0" parent="grp" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#666666;" value="" vertex="1">
+          <mxGeometry height="14" width="32" x="64" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="a23" connectable="0" parent="grp" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#666666;" value="" vertex="1">
+          <mxGeometry height="14" width="32" x="44" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="a24" connectable="0" parent="grp" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#666666;" value="" vertex="1">
+          <mxGeometry height="14" width="32" x="84" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="a25" connectable="0" parent="grp" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#E81123;strokeColor=#666666;" value="" vertex="1">
+          <mxGeometry height="22" width="22" x="36" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="a26" connectable="0" parent="grp" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#60A917;strokeColor=#666666;" value="" vertex="1">
+          <mxGeometry height="22" width="22" x="102" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="a27" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BDBDBD;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="2" width="140" x="10" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="a28" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F0;strokeColor=#666666;fontColor=#333333;align=left;spacingLeft=10;fontSize=11;" value="&lt;b&gt;&lt;font style=&quot;font-size:20px&quot;&gt;ABB&lt;/font&gt;&lt;/b&gt;&lt;br&gt;ACS580 VSD" vertex="1">
+          <mxGeometry height="60" width="159" x="0.5" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="a31" connectable="0" parent="grp" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;strokeColor=none;fillColor=none;spacing=0;" value="X5 EFB (EIA-485)" vertex="1">
+          <mxGeometry height="16" width="104" x="28" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="a32" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="B+" vertex="1">
+          <mxGeometry height="70" width="24" x="44" y="366" as="geometry" />
+        </mxCell>
+        <object label="29" object_type="point" point="B+" function="EFB data +" tooltip="B+ (terminal 29): EFB data +" terminal="29" id="a33">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="44" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="a34" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="A-" vertex="1">
+          <mxGeometry height="70" width="24" x="68" y="366" as="geometry" />
+        </mxCell>
+        <object label="30" object_type="point" point="A-" function="EFB data -" tooltip="A- (terminal 30): EFB data -" terminal="30" id="a35">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="68" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="a36" connectable="0" parent="grp" style="rounded=0;whiteSpace=wrap;html=1;horizontal=0;fillColor=#3C3C3C;strokeColor=#000000;fontColor=#FFFFFF;fontFamily=Courier New;fontSize=10;fontStyle=1;" value="DGND" vertex="1">
+          <mxGeometry height="70" width="24" x="92" y="366" as="geometry" />
+        </mxCell>
+        <object label="31" object_type="point" point="DGND" function="EFB reference" tooltip="DGND (terminal 31): EFB reference" terminal="31" id="a37">
+          <mxCell parent="grp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=9;fontFamily=Courier New;fontStyle=1;spacing=0;points=[[0.5,1,0,0,0]];" vertex="1">
+            <mxGeometry height="16" width="24" x="92" y="436" as="geometry" />
+          </mxCell>
+        </object>
+        </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
